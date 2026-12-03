@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>Home of Plex Streams Lite, a small Plex stream monitor widget for the Unraid dashboard. For help, use the support thread on the Unraid forums or open an issue on GitHub.</Profile>
+  <Icon>https://raw.githubusercontent.com/00-TapRackBang-00/unraid-plexstreams-lite/main/icon.png</Icon>
+  <WebPage>https://github.com/00-TapRackBang-00/unraid-plexstreams-lite</WebPage>
+  <Forum>https://forums.unraid.net/topic/197813-plugin-plexstreams-lite/</Forum>
+</CommunityApplications>

@@ -46,3 +46,7 @@ TOKEN=YOUR-PLEX-TOKEN
 | `recent.php` | Recently added list and resized posters |
 | `ajax.php` | Server-side Plex API proxy, returns JSON stream list |
 | `includes/config.php` | Reads `plexstreams-lite.cfg` from flash drive |
+
+## License
+
+MIT, see LICENSE.
