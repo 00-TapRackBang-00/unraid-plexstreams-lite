@@ -12,6 +12,7 @@ $cfg    = file_exists($cfgFile) ? (parse_ini_file($cfgFile) ?: []) : [];
 $host   = $cfg['HOST']   ?? '';
 $token  = $cfg['TOKEN']  ?? '';
 $layout = $cfg['LAYOUT'] ?? 'poster';
+$recent = (string)($cfg['RECENT'] ?? '1');
 ?>
 <style>
 #psl-cfg { max-width:580px; }
@@ -119,6 +120,13 @@ $layout = $cfg['LAYOUT'] ?? 'poster';
                 </div>
             </td>
         </tr>
+        <tr>
+            <td class="label">Recently Added</td>
+            <td>
+                <label><input type="checkbox" id="psl-recent-on" <?= $recent !== '0' ? 'checked' : '' ?>> Show recently added posters in the widget header</label>
+                <div class="hint">Newest movies and shows, one poster per title. Reload the dashboard after saving.</div>
+            </td>
+        </tr>
     </table>
     <div class="btns">
         <button type="button" onclick="pslSubmit('save')">Apply</button>
@@ -131,13 +139,14 @@ function pslSubmit(action) {
     var host   = document.getElementById('psl-host').value.trim().replace(/\/+$/, '');
     var token  = document.getElementById('psl-token').value.trim();
     var layout = document.querySelector('input[name="psl-layout"]:checked').value;
+    var recent = document.getElementById('psl-recent-on').checked ? '1' : '0';
     var notice = document.getElementById('psl-notice');
 
     notice.className = 'notice';
     notice.style.display = 'block';
     notice.textContent = action === 'test' ? 'Testing connection...' : 'Saving...';
 
-    var body = new URLSearchParams({action: action, HOST: host, TOKEN: token, LAYOUT: layout, csrf_token: window.csrf_token || ''});
+    var body = new URLSearchParams({action: action, HOST: host, TOKEN: token, LAYOUT: layout, RECENT: recent, csrf_token: window.csrf_token || ''});
 
     fetch('/plugins/plexstreams-lite/save.php', {method: 'POST', body: body})
         .then(function(r) {

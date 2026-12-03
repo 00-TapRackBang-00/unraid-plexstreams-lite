@@ -7,7 +7,9 @@ if (empty($cfg['TOKEN']) || empty($cfg['HOST'])) {
     exit;
 }
 
-$url = rtrim($cfg['HOST'], '/') . '/status/sessions?X-Plex-Token=' . $cfg['TOKEN'];
+$host  = rtrim($cfg['HOST'], '/');
+$token = $cfg['TOKEN'];
+$url   = $host . '/status/sessions?X-Plex-Token=' . $token;
 
 $ctx = stream_context_create([
     'http' => ['timeout' => 10, 'method' => 'GET', 'ignore_errors' => true],
@@ -32,21 +34,26 @@ foreach ($data->Video as $video) {
     $a = $video->attributes();
     $type = (string)$a['type'];
 
-    // Build title
+    // Build title + subtitle
     if ($type === 'episode') {
-        $s   = sprintf('%02d', (int)$a['parentIndex']);
-        $e   = sprintf('%02d', (int)$a['index']);
-        $title = (string)$a['grandparentTitle'] . ' · S' . $s . 'E' . $e . ' · ' . (string)$a['title'];
+        $s        = sprintf('%02d', (int)$a['parentIndex']);
+        $e        = sprintf('%02d', (int)$a['index']);
+        $title    = (string)$a['grandparentTitle'];
+        $subtitle = 'S' . $s . 'E' . $e . ' · ' . (string)$a['title'];
+        $thumbPath = (string)$a['grandparentThumb'] ?: (string)$a['thumb'];
     } else {
-        $year  = (string)$a['year'];
-        $title = (string)$a['title'] . ($year ? ' (' . $year . ')' : '');
+        $year     = (string)$a['year'];
+        $title    = (string)$a['title'] . ($year ? ' (' . $year . ')' : '');
+        $subtitle = '';
+        $thumbPath = (string)$a['thumb'];
     }
+
+    $thumb = $thumbPath ? '/plugins/plexstreams-lite/img.php?path=' . urlencode($thumbPath) : '';
 
     // Stream decision
     $decision = 'Direct Play';
     foreach ($video->Media as $media) {
         $mAttrs = $media->attributes();
-        // Use selected media, or first if none marked selected
         if ((string)$mAttrs['selected'] !== '1' && count($video->Media) > 1) continue;
         $part = $media->Part;
         $pAttrs = $part->attributes();
@@ -92,6 +99,7 @@ foreach ($data->Video as $video) {
 
     $streams[] = [
         'title'       => $title,
+        'subtitle'    => $subtitle,
         'user'        => (string)$user['title'],
         'device'      => (string)$player['product'],
         'decision'    => $decision,
@@ -101,13 +109,18 @@ foreach ($data->Video as $video) {
         'currentTime' => fmtTime($viewOffset),
         'totalTime'   => fmtTime($duration),
         'state'       => (string)$player['state'],
+        'thumb'       => $thumb,
         'type'        => 'video',
     ];
 }
 
 foreach ($data->Track as $track) {
     $a = $track->attributes();
-    $title = (string)$a['grandparentTitle'] . ' · ' . (string)$a['title'] . ' · ' . (string)$a['parentTitle'];
+    $title    = (string)$a['grandparentTitle'];
+    $subtitle = (string)$a['title'] . ' · ' . (string)$a['parentTitle'];
+
+    $thumbPath = (string)$a['parentThumb'] ?: (string)$a['thumb'];
+    $thumb = $thumbPath ? '/plugins/plexstreams-lite/img.php?path=' . urlencode($thumbPath) : '';
 
     $duration   = max(1, (int)$a['duration']);
     $viewOffset = (int)$a['viewOffset'];
@@ -122,6 +135,7 @@ foreach ($data->Track as $track) {
 
     $streams[] = [
         'title'       => $title,
+        'subtitle'    => $subtitle,
         'user'        => (string)$user['title'],
         'device'      => (string)$player['product'],
         'decision'    => 'Direct Play',
@@ -131,6 +145,7 @@ foreach ($data->Track as $track) {
         'currentTime' => fmtTime($viewOffset),
         'totalTime'   => fmtTime($duration),
         'state'       => (string)$player['state'],
+        'thumb'       => $thumb,
         'type'        => 'audio',
     ];
 }

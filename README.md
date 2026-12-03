@@ -11,6 +11,7 @@ An Unraid dashboard widget that displays active Plex streams in the left column 
 - Plex-style gold progress bar with current/total time
 - Paused state indicator
 - Auto-refreshes every 15 seconds
+- Recently added movie and show posters in the widget header (on/off in Settings > Plex Streams)
 
 ## Requirements
 
@@ -42,5 +43,6 @@ TOKEN=YOUR-PLEX-TOKEN
 | File | Purpose |
 |------|---------|
 | `NewDashboard.page` | Unraid dashboard widget (tile definition + JS poller) |
+| `recent.php` | Recently added list and resized posters |
 | `ajax.php` | Server-side Plex API proxy, returns JSON stream list |
 | `includes/config.php` | Reads `plexstreams-lite.cfg` from flash drive |
