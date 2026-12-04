@@ -2,6 +2,7 @@
 <Plugin>
   <Name>Plex Streams Lite</Name>
   <PluginURL>https://raw.githubusercontent.com/00-TapRackBang-00/unraid-plexstreams-lite/main/plexstreams-lite.plg</PluginURL>
+  <PluginAuthor>00-TapRackBang-00</PluginAuthor>
   <Support>https://forums.unraid.net/topic/197813-plugin-plexstreams-lite/</Support>
   <Project>https://github.com/00-TapRackBang-00/unraid-plexstreams-lite</Project>
   <Overview>Shows your active Plex streams on the Unraid dashboard with poster art, user, device, direct play or transcode details, bandwidth, LAN or remote, and a progress bar. Also shows a row of recently added movies and shows in the header, which can be turned off in the settings. Needs a Plex server and a Plex token.</Overview>
