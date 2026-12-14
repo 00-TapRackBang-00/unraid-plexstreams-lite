@@ -36,6 +36,10 @@ HOST=http://YOUR-PLEX-IP:32400
 TOKEN=YOUR-PLEX-TOKEN
 ```
 
+HTTPS connections verify the server certificate and hostname. For a self-signed Plex server, configure a certificate trusted by Unraid (including the issuing CA) and use a matching hostname. An untrusted or mismatched certificate will fail the connection test and dashboard requests; certificate verification is not bypassed. Existing HTTP LAN URLs continue to work, but send the Plex token without TLS.
+
+Poster proxies accept JPEG, PNG, GIF and WebP images up to 8 MiB, 8192 pixels per side and 40 million pixels in total. Other content is refused.
+
 **Finding your Plex token:** Sign in at plex.tv, open any media item, click ··· → Get Info → View XML — the token is the `X-Plex-Token` parameter in the URL.
 
 ## Files

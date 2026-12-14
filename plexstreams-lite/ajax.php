@@ -13,7 +13,7 @@ $url   = $host . '/status/sessions?X-Plex-Token=' . $token;
 
 $ctx = stream_context_create([
     'http' => ['timeout' => 10, 'method' => 'GET', 'ignore_errors' => true],
-    'ssl'  => ['verify_peer' => false, 'verify_peer_name' => false],
+    'ssl'  => ['verify_peer' => true, 'verify_peer_name' => true],
 ]);
 
 $xml = @file_get_contents($url, false, $ctx);

@@ -14,7 +14,7 @@ if ($action === 'test') {
     if ($newHost && $newToken) {
         $ctx = stream_context_create([
             'http' => ['timeout' => 5, 'method' => 'GET', 'ignore_errors' => true],
-            'ssl'  => ['verify_peer' => false, 'verify_peer_name' => false],
+            'ssl'  => ['verify_peer' => true, 'verify_peer_name' => true],
         ]);
         $resp = @file_get_contents("$newHost/status/sessions?X-Plex-Token=$newToken", false, $ctx);
         if ($resp !== false && ($xml = @simplexml_load_string($resp)) !== false) {
