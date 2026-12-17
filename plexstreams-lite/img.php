@@ -1,5 +1,6 @@
 <?php
 include('/usr/local/emhttp/plugins/plexstreams-lite/includes/config.php');
+require_once __DIR__ . '/includes/image.php';
 
 $path = $_GET['path'] ?? '';
 
@@ -21,21 +22,11 @@ $ctx = stream_context_create([
     'ssl'  => ['verify_peer' => false, 'verify_peer_name' => false],
 ]);
 
-$img = @file_get_contents($url, false, $ctx);
+$img = @file_get_contents($url, false, $ctx, 0, PSL_MAX_IMAGE_BYTES + 1);
 
 if ($img === false || empty($img)) {
     http_response_code(404);
     exit;
 }
 
-$contentType = 'image/jpeg';
-foreach ($http_response_header as $h) {
-    if (stripos($h, 'content-type:') === 0) {
-        $contentType = trim(substr($h, 13));
-        break;
-    }
-}
-
-header('Content-Type: ' . $contentType);
-header('Cache-Control: public, max-age=3600');
-echo $img;
+psl_send_image($img, 3600);

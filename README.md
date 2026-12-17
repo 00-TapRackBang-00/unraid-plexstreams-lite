@@ -36,6 +36,8 @@ HOST=http://YOUR-PLEX-IP:32400
 TOKEN=YOUR-PLEX-TOKEN
 ```
 
+Poster proxies accept JPEG, PNG, GIF and WebP images up to 8 MiB and 8192 pixels per side (40 million pixels in total). Other content is refused.
+
 **Finding your Plex token:** Sign in at plex.tv, open any media item, click ··· → Get Info → View XML — the token is the `X-Plex-Token` parameter in the URL.
 
 ## Files

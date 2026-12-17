@@ -1,5 +1,6 @@
 <?php
 include('/usr/local/emhttp/plugins/plexstreams-lite/includes/config.php');
+require_once __DIR__ . '/includes/image.php';
 
 if (empty($cfg['TOKEN']) || empty($cfg['HOST'])) {
     header('Content-Type: application/json');
@@ -19,11 +20,9 @@ if (isset($_GET['img'])) {
     $path = $_GET['img'];
     if (strpos($path, '/library/') !== 0) { http_response_code(403); exit; }
     $img = @file_get_contents($host . '/photo/:/transcode?width=96&height=144&minSize=1&url='
-        . urlencode($path) . '&X-Plex-Token=' . $token, false, $ctx);
+        . urlencode($path) . '&X-Plex-Token=' . $token, false, $ctx, 0, PSL_MAX_IMAGE_BYTES + 1);
     if (!$img) { http_response_code(404); exit; }
-    header('Content-Type: image/jpeg');
-    header('Cache-Control: public, max-age=86400');
-    echo $img;
+    psl_send_image($img, 86400);
     exit;
 }
 
